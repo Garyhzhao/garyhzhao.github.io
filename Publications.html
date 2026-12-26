@@ -1,200 +1,222 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <!-- my css -->
-    <link rel="stylesheet" type="text/css" href="css/style.css">
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
 
-    <!-- google fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet">
-	<title>Publications</title>
+  <!-- Google Fonts (Consolidated) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Your custom stylesheet -->
+  <link rel="stylesheet" type="text/css" href="css/style.css">
+
+  <title>Publications | Gary's Research Portfolio</title>
+
+  <style>
+    :root {
+      --brand-primary: #1b4965;
+      --brand-accent: #0d9488;
+      --brand-light: #f4f7f9;
+      --text-muted: #5c6b73;
+    }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      color: #212529;
+      line-height: 1.7;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    h1, h2, h3, .brand-name {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Navbar */
+    .site-navbar {
+      background-color: var(--brand-primary);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .brand-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+      display: block;
+    }
+
+    .brand-tagline {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.85);
+      display: block;
+    }
+
+    .site-navbar .nav-link {
+      color: rgba(255, 255, 255, 0.9) !important;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+    }
+
+    .site-navbar .nav-link:hover,
+    .site-navbar .nav-link.active {
+      color: #5eead4 !important;
+    }
+
+    /* Section Headers */
+    .section-divider {
+      width: 60px;
+      height: 3px;
+      background-color: var(--brand-accent);
+      margin: 0.75rem auto 2rem;
+      border: 0;
+      opacity: 1;
+    }
+
+    /* Publication Cards */
+    .pub-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      background-color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      text-decoration: none;
+      color: #212529;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pub-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(27, 73, 101, 0.12);
+      border-color: var(--brand-accent);
+      color: #212529;
+    }
+
+    .pub-cover-wrapper {
+      height: 220px;
+      background-color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      border-bottom: 1px solid #eef2f6;
+    }
+
+    .pub-cover-wrapper img {
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .pub-card-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .pub-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background-color: rgba(13, 148, 136, 0.1);
+      color: var(--brand-accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    .pub-title {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 0;
+    }
+  </style>
 </head>
 <body>
 
-	<!-- navbar -->
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top site-navbar py-3">
+    <div class="container">
+      <a class="navbar-brand me-4" href="index.html">
+        <span class="brand-name">H. Gary Zhao</span>
+        <span class="brand-tagline">Early Diagnosis and Early Intervention in Hematology</span>
+      </a>
 
-			<nav class="navbar navbar-expand-lg navbar-dark bg-info">
-  <div class="container-fluid">
-    <a class="color-white" href="index.html"><h2>H. Gary Zhao &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  <strong>Early Diagnosis and Early Intervention in Hematology &nbsp; &nbsp; &nbsp; &nbsp;</strong></h2></a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="true" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
-  </div>
-</nav>
-
-<nav class="navbar navbar-expand-lg navbar-dark bg-info">
-  <div class="container-fluid">
-    
-
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-        <li class="nav-item">
-          <a class="navbar-brand" aria-current="page" href="index.html"><strong>Home</strong></a>
-        </li>
-	      
-	<li class="nav-item dropdown">
-          <a class="navbar-brand dropdown-toggle active" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="true">
-            <strong>Projects</strong>
-          </a>
-          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
-            <li><a class="dropdown-item " href="Project1.html">[Machine Learning] Early Diagnosis of Clonal Hematological Abnormalities</a></li>
-	    <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item " href="Project2.html">[Data-driven ] Early Intervention of Chronic Myeloid Malignancies</a></li>
-                      
-          </ul>
-        </li>
-	
-	<li class="nav-item">
-          <a class="navbar-brand text-capitalize active" href="Publications.html"><strong>Publications</strong></a>
-        </li>      
-	      
-        <li class="nav-item">
-          <a class="navbar-brand text-capitalize active" href="contact.html"><strong>contact</strong></a>
-        </li>
-	      
-        <li class="nav-item">
-          <a class="navbar-brand text-capitalize active" ><strong>&nbsp;</strong></a>
-        </li>
-	      
-      </ul>
-      
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Projects
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+              <li><a class="dropdown-item" href="Project1.html">[Machine Learning] Early Diagnosis of Clonal Hematological Abnormalities</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="Project2.html">[Data-driven Therapeutics] Early Intervention of Chronic Myeloid Malignancies</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="Publications.html">Publications</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+        </ul>
+      </div>
     </div>
+  </nav>
+  <!-- Navbar End -->
 
-</nav>
-
-		<!-- navbar end-->
-	
- <a href="https://scholar.google.com/citations?user=0Ki6YfwAAAAJ&hl=en" target="_blank">
-	    <div class="text-center ">
-		    <hr class="w-25 mx-auto" />
-        	<h3>For a full list of my publications, visit my Google Scholar profile here:</h3>
-        	<hr class="w-25 mx-auto" />
-      </div></a>
-	<p>&nbsp;</p>
-
-
-    <!-- Gallery section start-->
-
-    <section class="main_heading my-5 mt-5">
-      <div class="text-center ">
-        <h1 class="display-4">Select Publications</h1>
-        
+  <main>
+    <!-- Google Scholar Banner -->
+    <section class="bg-light py-5 border-bottom">
+      <div class="container text-center">
+        <h2 class="h4 mb-3">For a full list of my publications, visit my Google Scholar profile:</h2>
+        <a href="https://scholar.google.com/citations?user=0Ki6YfwAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary rounded-pill px-4">
+          View Google Scholar Profile
+        </a>
       </div>
-
-      <div class="container">
-        <div class="row gy-2 my-5">
-          <div class="col-md-3 col-10 col-xxl-3 mx-auto">
-              <a href="https://www.nature.com/articles/nm.4178" target="_blank">
-		      <figure>
-	                <img src="images/journals/nm.png" alt="Gellery" class="img-fluid">
-	              </figure>
-		      <h6>Zhao, H., Mleynek, T. & Li, D. Dysregulated exocytosis of angiopoietin-2 drives cerebral cavernous malformation. Nat Med (2016).</h6>
-	      </a>	
-
-          </div>
-          <div class="col-md-3 col-10 col-xxl-3 mx-auto">
-              <a href="https://ashpublications.org/blood/article/139/5/761/477970/MS4A3-promotes-differentiation-in-chronic-myeloid" target="_blank">
-		  <figure>
-                <img src="images/journals/bl.jpg" alt="Gellery" class="img-fluid">
-              </figure>
-		      <h6>Zhao, H., Pomicter, A., Eiring, A., et al. MS4A3 promotes differentiation in chronic myeloid leukemia by enhancing common β-chain cytokine receptor endocytosis. Blood (2022).</h6>
-	</a>
-          </div>
-          <div class="col-md-3 col-10 col-xxl-3 mx-auto">
-              <a href="https://ashpublications.org/blood/article/141/23/2797/495028" target="_blank">
-		  <figure>
-                <img src="images/journals/bl2.jpg" alt="Gellery" class="img-fluid">
-              </figure>
-		      <h6>Zhao, H.G. & Deininger, M. Always stressed but never exhausted: how stem cells in myeloid neoplasms avoid extinction in inflammatory conditions. Blood (2023).</h6>
-		      </a>
-          </div>
-          <div class="col-md-3 col-10 col-xxl-3 mx-auto">
-              <a href="https://www.thelancet.com/journals/lanhae/article/PIIS2352-3026(21)00001-6/fulltext" target="_blank">
-		  <figure>
-                <img src="images/journals/lanceth.jpg" alt="Gellery" class="img-fluid">
-              </figure>
-		      <h6>Zhao, H. & Deininger, M. Eradicating residual chronic myeloid leukaemia: basic research lost in translation. Lancet Haematol (2021).</h6>
-		      </a>
-          </div>
-          <div class="col-md-3 col-10 col-xxl-3 mx-auto">
-              <a href="https://www.nature.com/articles/s41375-020-01045-9" target="_blank">
-		  <figure>
-                <img src="images/journals/leu.png" alt="Gellery" class="img-fluid">
-              </figure>
-		      <h6>Zhao, H., Mendenhall, M. & Deininger, M.W. Imatinib is not a potent anti-SARS-CoV-2 drug. Leukemia (2020).</h6>
-		      </a>
-          </div>
-		<div class="col-md-3 col-10 col-xxl-3 mx-auto">
-              <a href="https://www.cell.com/cell-reports/fulltext/S2211-1247(25)01060-5" target="_blank">
-		  <figure>
-                <img src="images/journals/cover.tif.jpg" alt="Gellery" class="img-fluid">
-              </figure>
-		       <h6>Ishida, Mercoli, Heck, et al. Differentiation latency and dormancy signatures define fetal liver hematopoietic stem cells at single-cell resolution. Cell Reports (2025).</h6>
-		      </a>
-          </div>
-          <div class="col-md-3 col-10 col-xxl-3 mx-auto">
-              <a href="https://onlinelibrary.wiley.com/doi/full/10.1111/bjh.19254" target="_blank">
-		  <figure>
-                <img src="images/journals/bjh.jpg" alt="Gellery" class="img-fluid">
-              </figure>
-		       <h6>Zhao, H.G. Should oligomonocytic CMML be classified as an independent disease entity? Br J Haematol (2024).</h6>
-		      </a>
-          </div>
-
-          
-        </div>
-      </div>
-      
     </section>
 
-    <!-- Gellery section End -->
+    <!-- Select Publications Grid -->
+    <section class="py-5">
+      <div class="container">
+        <div class="text-center mb-4">
+          <h1>Select Publications</h1>
+          <hr class="section-divider">
+        </div>
 
-   
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 justify-content-center">
 
-		<!-- footer section start-->
-			<footer class="bg-secondary text-center text-white">
-				<p>&copy; copyright <strong> H. Gary Zhao 2024</strong></p>
-				
-
-			</footer>
-
-		<!-- footer section end-->
-
-
-
-
-
-
-
-
-
-   <!-- Option 1: Bootstrap Bundle with Popper -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
-
-    <script type="text/javascript">
-        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
-      var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
-        return new bootstrap.Tooltip(tooltipTriggerEl)
-    })
-    </script>
-
-
-
-
-
-
-
-
-
-
-
-
-</body>
-</html>
+          <!-- 1 -->
+          <div class="col">
+            <a href="https://www.nature.com/articles/nm.4178" target="_blank" rel="noopener noreferrer" class="pub-card">
+              <div class="pub-cover-wrapper">
+                <img src="images/journals/nm.png" alt="Nature Medicine journal cover">
+              </div>
+              <div class="pub-card-body">
+                <span class="pub-badge">Nat Med · 2016</span>
+                <p
