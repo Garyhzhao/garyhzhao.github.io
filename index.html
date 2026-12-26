@@ -1,376 +1,465 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-	<!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Open+Sans:wght@300&display=swap" rel="stylesheet">
-    <!-- my css -->
-    <link rel="stylesheet" type="text/css" href="css/style.css">
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
 
-    <!-- google fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet">
+  <!-- Google Fonts (Consolidated) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
-	<title>Gary's Research Portfolio</title>
+  <!-- Your custom stylesheet -->
+  <link rel="stylesheet" type="text/css" href="css/style.css">
+
+  <title>Gary's Research Portfolio</title>
+
+  <style>
+    :root {
+      --brand-primary: #1b4965;
+      --brand-accent: #0d9488;
+      --brand-light: #f4f7f9;
+      --text-muted: #5c6b73;
+    }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      color: #212529;
+      line-height: 1.7;
+    }
+
+    h1, h2, h3, .brand-name {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Navbar */
+    .site-navbar {
+      background-color: var(--brand-primary);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .brand-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+      display: block;
+    }
+
+    .brand-tagline {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.85);
+      display: block;
+    }
+
+    .site-navbar .nav-link {
+      color: rgba(255, 255, 255, 0.9) !important;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+    }
+
+    .site-navbar .nav-link:hover,
+    .site-navbar .nav-link.active {
+      color: #5eead4 !important;
+    }
+
+    /* Hero Carousel */
+    .hero-carousel .carousel-inner {
+      height: 420px;
+      background-color: #f8fafc;
+    }
+
+    .hero-carousel .carousel-item {
+      height: 100%;
+    }
+
+    .hero-carousel .carousel-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .carousel-control-prev-icon,
+    .carousel-control-next-icon {
+      background-color: rgba(0, 0, 0, 0.55);
+      border-radius: 50%;
+      padding: 1.25rem;
+      background-size: 55% 55%;
+    }
+
+    /* Video */
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Section Headers */
+    .section-divider {
+      width: 60px;
+      height: 3px;
+      background-color: var(--brand-accent);
+      margin: 0.75rem auto 2rem;
+      border: 0;
+      opacity: 1;
+    }
+
+    /* Timeline */
+    .timeline {
+      border-left: 3px solid var(--brand-accent);
+      padding-left: 1.5rem;
+      margin-left: 0.5rem;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -1.95rem;
+      top: 0.35rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: var(--brand-accent);
+      border: 2px solid #ffffff;
+    }
+
+    .timeline-label {
+      font-weight: 600;
+      color: var(--brand-primary);
+      margin-bottom: 0.15rem;
+    }
+
+    /* Team & Essay Cards */
+    .info-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      background-color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      height: 100%;
+    }
+
+    .essay-quote {
+      border-left: 4px solid var(--brand-accent);
+      padding-left: 1rem;
+      font-style: italic;
+      color: #334155;
+    }
+
+    /* Profile CTA Section */
+    .profile-cta {
+      background: linear-gradient(135deg, var(--brand-primary) 0%, #2b6cb0 100%);
+      color: #ffffff;
+    }
+  </style>
 </head>
 <body>
-		<!-- navbar -->
 
-				<nav class="navbar navbar-expand-lg navbar-dark bg-info">
-  <div class="container-fluid">
-    <a class="color-white" href="index.html"><h2>H. Gary Zhao &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  <strong>Early Diagnosis and Early Intervention in Hematology &nbsp; &nbsp; &nbsp; &nbsp;</strong></h2></a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="true" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top site-navbar py-3">
+    <div class="container">
+      <a class="navbar-brand me-4" href="index.html">
+        <span class="brand-name">H. Gary Zhao</span>
+        <span class="brand-tagline">Early Diagnosis and Early Intervention in Hematology</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Projects
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+              <li><a class="dropdown-item" href="Project1.html">[Machine Learning] Early Diagnosis of Clonal Hematological Abnormalities</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="Project2.html">[Data-driven Therapeutics] Early Intervention of Chronic Myeloid Malignancies</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="Publications.html">Publications</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <!-- Navbar End -->
+
+  <!-- Hero Carousel -->
+  <div id="carouselExampleCaptions" class="carousel slide hero-carousel" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+      <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    </div>
+    <div class="carousel-inner">
+      <div class="carousel-item active" data-bs-interval="4000">
+        <img src="images/images/Picture3.png" class="d-block w-100" alt="Hematology research overview illustration">
+      </div>
+      <div class="carousel-item" data-bs-interval="4000">
+        <img src="images/images/precision medicine.png" class="d-block w-100" alt="Precision medicine illustration">
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
     </button>
-
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
   </div>
-</nav>
+  <!-- Hero Carousel End -->
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-info">
-  <div class="container-fluid">
-    
+  <!-- Intro Video -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 class="h3">Quick Introduction</h2>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/JXtAyeSlDjA?si=jhb17Aj25HKAZJ_8" title="Video Intro"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-        <li class="nav-item">
-          <a class="navbar-brand" aria-current="page" href="index.html"><strong>Home</strong></a>
-        </li>
-	      
-	<li class="nav-item dropdown">
-          <a class="navbar-brand dropdown-toggle active" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="true">
-            <strong>Projects</strong>
+  <!-- About Me Section -->
+  <section class="py-5">
+    <div class="container">
+      <div class="text-center">
+        <h1>About Me</h1>
+        <hr class="section-divider">
+      </div>
+
+      <!-- Bio Row -->
+      <div class="row my-4 align-items-center justify-content-center g-4">
+        <div class="col-lg-3 col-md-4 col-7 text-center">
+          <img src="images/images/new_ash.jpg" class="img-fluid rounded-circle shadow-sm" alt="Helong Gary Zhao">
+        </div>
+        <div class="col-lg-6 col-md-8">
+          <h2 class="h3">Helong Gary Zhao, B.Eng., Ph.D.</h2>
+          <p class="lead text-muted mb-3">I am a translational medical research scientist, with specialties in machine learning and data-driven experimental approaches.</p>
+          <a href="short CV_05_2024.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary rounded-pill px-4">
+            My Biosketch
           </a>
-          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
-            <li><a class="dropdown-item " href="Project1.html">[Machine Learning] Early Diagnosis of Clonal Hematological Abnormalities</a></li>
-	    <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item " href="Project2.html">[Data-driven Therapeutics] Early Intervention of Chronic Myeloid Malignancies</a></li>
-                      
-          </ul>
-        </li>
-	
-	<li class="nav-item">
-          <a class="navbar-brand text-capitalize active" href="Publications.html"><strong>Publications</strong></a>
-        </li>      
-	      
-        <li class="nav-item">
-          <a class="navbar-brand text-capitalize active" href="contact.html"><strong>contact</strong></a>
-        </li>
-	      
-        <li class="nav-item">
-          <a class="navbar-brand text-capitalize active" ><strong>&nbsp; </strong></a>
-        </li>
-	      
-      </ul>
-      
-    </div>
+        </div>
+      </div>
 
-</nav>
+      <!-- My Journey Row -->
+      <div class="row my-5 align-items-center justify-content-center g-4">
+        <div class="col-lg-6 col-md-7">
+          <h2 class="mb-4">My Journey</h2>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-label">Teenage Years · Beijing &amp; Columbus, OH</div>
+              <p class="mb-0">I wanted to help the ill who were told by doctors that there is nothing they can do, so I pursued education in Biomedical Engineering and Biomedical Sciences.</p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-label">In My 20s · Salt Lake City, UT</div>
+              <p class="mb-0">Committed to a career in medical research and education, I obtained postdoctoral training in Genetics and Hematology/Oncology.</p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-label">Early 30s · Milwaukee, WI &amp; Frankfurt, Germany</div>
+              <p class="mb-0">Realizing my passion in medical research is cancer prevention, I sought additional training in Hematology and Machine Learning.</p>
+            </div>
+            <div class="timeline-item mb-0">
+              <div class="timeline-label">Now</div>
+              <p class="mb-0">After 20 years of education and training, I am on my scientific journey with a hiking cane and a torch in hand, exploring while passing on my knowledge.</p>
+            </div>
+          </div>
+        </div>
 
-		<!-- navbar end-->
+        <div class="col-lg-4 col-md-5 col-8 text-center">
+          <img src="images/images/Picture1.bmp" class="img-fluid rounded shadow-sm about_img" alt="Scientific journey illustration">
+        </div>
+      </div>
 
+      <!-- Research Team -->
+      <div class="my-5">
+        <h2 class="text-center mb-4">Research Team</h2>
+        <div class="row g-4 justify-content-center">
+          <div class="col-md-4">
+            <div class="info-card p-4 text-center">
+              <h5 class="mb-1">Rhys Sorenson-Graff</h5>
+              <p class="text-muted mb-0">Post-bacc research trainee, FHCC</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="info-card p-4 text-center">
+              <h5 class="mb-1">Deeter Neumann, PharmD</h5>
+              <p class="text-muted mb-0">Clinical Pharmacist research trainee, FHCC</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="info-card p-4 text-center">
+              <h5 class="mb-1">Shaurya Malhotra</h5>
+              <p class="text-muted mb-0">Undergraduate research trainee, UW / FHCC</p>
+            </div>
+          </div>
+        </div>
+      </div>
 
-		<!-- header -->
-<div id="carouselExampleCaptions" class="carousel slide" data-bs-ride="carousel">
-  <div class="carousel-indicators">
-    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
-
-  </div>
-  <div class="carousel-inner" style="height: 400px; overflow: hidden;">
-    <div class="carousel-item active" data-bs-interval="3000">
-      <img src="images/images/Picture3.png" class="d-block w-100" alt="images/images/Picture3.png">
-      <div class="carousel-caption d-md-block">
-        <h5></h5>
-        
+      <!-- Alumni -->
+      <div class="my-5">
+        <h2 class="text-center mb-4">Alumni</h2>
+        <div class="row g-4 justify-content-center">
+          <div class="col-md-4">
+            <div class="info-card p-4 text-center">
+              <h5 class="mb-1">Dominik Faerber</h5>
+              <p class="text-muted mb-0">Now: ETH-Zurich, undergraduate student and Research Assistant</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="info-card p-4 text-center">
+              <h5 class="mb-1">Juliane Mercoli</h5>
+              <p class="text-muted mb-0">Now: ETH-Zurich, MS student and Research Assistant</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="info-card p-4 text-center">
+              <h5 class="mb-1">Sarmad Khan, PhD</h5>
+              <p class="text-muted mb-0">Now: Data Scientist at Johannes Wesling Hospital Minden, Germany</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="carousel-item" data-bs-interval="3000">
-      <img src="images/images/precision medicine.png" class="d-block w-100" alt="images/images/precision medicine.jpg">
-      <div class="carousel-caption d-md-block">
-        <h5></h5>
-       
+  </section>
+  <!-- About Me Section End -->
+
+  <!-- Jiffy Science Section -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h1>Jiffy Science</h1>
+        <p class="text-muted fst-italic mb-0">Eclectic short essays I wrote for a chuckle</p>
+        <hr class="section-divider">
+      </div>
+
+      <div class="row justify-content-center g-4">
+        <!-- Essay 1 -->
+        <div class="col-lg-10">
+          <article class="info-card p-4">
+            <span class="badge bg-secondary mb-2">08/16/2025</span>
+            <blockquote class="essay-quote fs-5 mb-3">
+              “To consult the statistician after an experiment is finished is often merely to ask him to conduct a post mortem examination. He can perhaps say what the experiment died of.” – Ronald A. Fisher
+            </blockquote>
+            <p class="small text-muted mb-0">
+              Wagner, M.R., Kleiner, M. How thoughtful experimental design can empower biologists in the omics era. <em>Nat Commun</em> 16, 7263 (2025).
+              <a href="https://doi.org/10.1038/s41467-025-62616-x" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/s41467-025-62616-x</a>
+            </p>
+          </article>
+        </div>
+
+        <!-- Essay 2 -->
+        <div class="col-lg-10">
+          <article class="info-card p-4">
+            <span class="badge bg-secondary mb-2">07/01/2024</span>
+            <h3 class="h4 mb-2">The last advice you'll ever need for choosing a research mentor:</h3>
+            <p class="fw-bold mb-2">"Ask for 3 references from their last three or four trainees who have moved on from the group."</p>
+            <p class="mb-0">
+              Get their past four trainees' contact information, and email / call them. You may think you are not in the position of asking for references from a potential research mentor. But keep in mind - you deserve a rewarding research career and it relies on a qualified mentor's help. The fact is, you can hear real-life horror stories from almost any graduate student, and malignant research mentors are not rare in the research community. Luckily, a good research mentor will never be afraid of giving you the contact information for their last four trainees.
+            </p>
+          </article>
+        </div>
+
+        <!-- Essay 3 -->
+        <div class="col-lg-10">
+          <article class="info-card p-4">
+            <span class="badge bg-secondary mb-2">10/26/2024</span>
+            <h3 class="h4 mb-3">Human behaviors and neurological diversities</h3>
+            <p>
+              Delving into Oliver Sacks' <em>Musicophilia</em>, we're invited to ponder a fascinating question: How many of our behaviors, often seen as quirky or exceptional, are simply neurological variations?
+              Consider the musician who claims to hear symphonies in their mind, a phenomenon Sacks terms 'music hallucination.' Or the individual who suddenly becomes obsessed with a particular instrument or genre, a condition known as 'sudden musicophilia.' These aren't supernatural abilities but rather neurological quirks, as unique as a fingerprint.
+            </p>
+            <p>
+              Absolute pitch, often hailed as a miraculous talent, is merely a heightened sensitivity to auditory cues. For those who possess it, every note is as distinct as a color on an artist's palette. It's as if they can taste the flavor of a note, or perhaps even smell the scent of a chord.
+              And what of those who struggle with music? Those who can't quite hit the right note, or who find certain genres baffling? Perhaps they're missing a piece of the auditory puzzle, a neural nuance that others take for granted. It's as if they're listening to the world through a slightly fogged-up window.
+            </p>
+            <p class="mb-0">
+              Even the most eccentric behaviors, like those exhibited by individuals with schizophrenia, may have their roots in neurological differences. They are, in a sense, artists of the mind, painting with strokes of delusion and hallucination.
+              Uncontrollable urges to tic or swear can be symptoms of Tourette syndrome. Aggressive or bullying behavior may sometimes stem from neurodevelopmental differences. An unusually high level of energy and intense focus on a goal can be indicative of a manic state. And a preference for solitary activities or challenges in social situations might be associated with autism spectrum disorder.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <div class="text-center mt-5">
+        <a href="jiffy_science.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary rounded-pill px-4">
+          Read More Jiffy Science Essays
+        </a>
       </div>
     </div>
-    
-  </div>
-  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
-    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-    <span class="visually-hidden">Previous</span>
-  </button>
-  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
-    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-    <span class="visually-hidden">Next</span>
-  </button>
-</div>
+  </section>
+  <!-- Jiffy Science Section End -->
 
-		<!-- header end -->
-		
-<style>
-.video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; }
-.video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
-</style>
+  <!-- Other Platforms Section -->
+  <section class="profile-cta py-5 text-center">
+    <div class="container py-3">
+      <h1 class="text-white mb-4">Check out my other platforms</h1>
+      <div class="row justify-content-center g-4">
+        <div class="col-md-5">
+          <p class="mb-3"><strong>Google Scholar</strong> has a list of my publications with citation numbers of each one.</p>
+          <a href="https://scholar.google.com/citations?user=0Ki6YfwAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light rounded-pill px-4" title="Google Scholar profile">
+            <strong>Link to my Google Scholar profile</strong>
+          </a>
+        </div>
+        <div class="col-md-5">
+          <p class="mb-3"><strong>Twitter / X</strong> is where I connect with fellow scientists and the public for research outreach.</p>
+          <a href="https://x.com/H_Gary_Zhao" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light rounded-pill px-4" title="@H_Gary_Zhao">
+            <strong>Link to my Twitter</strong>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<div class="video-wrapper">
-  <iframe src="https://www.youtube.com/embed/JXtAyeSlDjA?si=jhb17Aj25HKAZJ_8" title="Video Intro"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div>
+  <!-- Footer -->
+  <footer class="bg-dark text-center text-white py-3">
+    <p class="mb-0 small">&copy; copyright <strong>H. Gary Zhao 2026</strong></p>
+  </footer>
 
-		<!-- About Me section -->
-
-		<section class="text-center">
-			<div class="text-center">
-				<h2 class="text-center"> </h2>
-				<h1 class="text-center">About me</h1>
-				<hr class="w-25 mx-auto" />
-			</div>
-			
-		</section>
-
-		<!-- About Me section End -->
-
-		<!-- container start -->
-		<div class="container">
-			
-			
-<div class="row my-5 justify-content-center">
-  <div class="col-lg-3 col-md-3 col-6 col-xxl-3">
-    <figure>
-      <img src="images/images/new_ash.jpg" class="my-service img-fluid" alt="Helong Gary Zhao">
-    </figure>
-  </div>
-  <div class="col-lg-6 col-md-6 col-12 col-xxl-6 d-flex justify-content-center align-items-start flex-column">
-    <h2>Helong Gary Zhao, B.Eng., Ph.D.</h2>
-    <h5>I am a translational medical research scientist, with specialties in machine learning and data-driven experimental approaches.</h5>
- 	<a href="short CV_05_2024.pdf" target="_blank">
-	<button type="button" class="btn btn-outline-info" >My Biosketch </button>
-	</a>
-  </div>
-
-</div>
-			
-			<!-- 1st row end -->
-			
-
-
-
-			<!-- second row -->
-			<div class="row my-5 justify-content-center">
-				<div class="col-lg-6 col-md-6 col-12 col-xxl-6 d-flex justify-content-center align-items-start flex-column">
-					<h2>My Journey</h2>
-					<p>In my teenage years, I wanted to help the ill whom were told by the doctors that there is nothing they can do, so I received education in Biomedical Engineering and Biomedical Sciences in Beijing and Columbus, Ohio. 
-					   In my 20s, I wanted to pursue a career of medical research and education, so I obtained post-doctoral training in Genetics and Hematology/Oncology in Salt Lake City.
-					   In my early 30s, I realized that my passion in medical research is cancer prevention, so I sought for additional training in Hematology and Machine Learning in Milwaukee and Frankfurt.
-					   Now, after 20 years of education and training, I am on my scientific journey with a hiking cane and a torch in hand, exploring while passing on my knowledge.</p>
-				
-					
-				</div>
-
-				<div class="col-lg-4 col-md-4 col-8 col-xxl-4 my-5">
-					<figure>
-						<img src="images/images/Picture1.bmp" class="img-fluid about_img">
-					</figure>
-				</div>
-				
-			</div>	
-
-			<!-- second row -->
-
-			<!-- third row -->
-			<div class="row my-5 justify-content-center">
-				<div class="col-lg-6 col-md-6 col-12 col-xxl-6 d-flex justify-content-center align-items-start flex-column">
-					<h2 class="text-left">Research Team</h2>
-					<h4 class="text-center ps-5">Rhys Sorenson-Graff</h4>
-					<p class="text-center ps-5">Post-bacc research trainee, FHCC</p>
-					<h4 class="text-center ps-5">Deeter Neumann, PharmD</h4>
-					<p class="text-center ps-5">Clinical Pharmacist research trainee, FHCC</p>
-					<h4 class="text-center ps-5">Shaurya Malhotra</h4>
-					<p class="text-center ps-5">Undergraduate research trainee, UW / FHCC</p>
-					
-					<h2 class="text-left">Alumni</h2>
-					<h4 class="text-center ps-5">Dominik Faerber</h4>
-					<p class="text-center ps-5">Now: ETH-Zurich, undergraduate student and Research Assistant</p>
-					<h4 class="text-center ps-5">Juliane Mercoli</h4>
-					<p class="text-center ps-5">Now: ETH-Zurich, MS student and Research Assistant</p>
-					<h4 class="text-center ps-5">Sarmad Khan, PhD</h4>
-					<p class="text-center ps-5">Now: Data Scientist at Johannes Wesling Hospital Minden, Germany</p>
-				
-					
-				</div>
-
-				
-			</div>	
-
-			<!-- third row -->
-
-</div>
-<!-- container end-->
-
-
-
-		
-<!-- Jiffy Science section -->
-
-		<section class="text-center">
-			<div class="text-center">
-				<h2 class="text-center"> </h2>
-				<h1 class="text-center">Jiffy Science</h1>
-				<h4 class="text-center"><em> [Eclectic short essays I wrote for a chuckle] </em></h4>
-				<hr class="w-25 mx-auto" />
-			</div>
-			
-		</section>
-
-	
-		<!-- container start -->
-		<div class="container">
-			
-			<div class="row my-5 justify-content-center">
-				
-				<div class="col-lg-12 col-md-12 col-12 col-xxl-12 d-flex justify-content-center align-items-start flex-column">
-					<h2>
-						“To consult the statistician after an experiment is finished is often
-						merely to ask him to conduct a post mortem examination. He can
-						perhaps say what the experiment died of.” – Ronald A. Fisher
-					</h2>
-					<p> [08/16/2025] </p>
-					<p>
-					Wagner, M.R., Kleiner, M. How thoughtful experimental design can empower biologists in the omics era. Nat Commun 16, 7263 (2025). https://doi.org/10.1038/s41467-025-62616-x					</p>
-					<p> </p>
-
-					<hr class="w-25 mx-auto" />
-					<p> </p>
-					<h2>
-						The last advice you'll ever need for choosing a research mentor:
-					</h2>
-					<p> [07/01/2024] </p>
-					<p>
-						"Ask for 3 references from their last three or four trainees who have moved on from the group."
-					</p>
-					<p>
-						Get their past four trainees' contact information, and email / call them. You may think you are not in the position of asking for references from a potential research mentor. But keep in mind - you deserve a rewarding research career and it relies on a qualified mentor's help. The fact is, you can hear real-life horror stories from almost any graduate student, and malignant research mentors are not rare in the research community. Luckily, a good research mentor will never be afraid of giving you the contact information for their last four trainees.
-					</p>
-					<p> </p>
-
-					<hr class="w-25 mx-auto" />
-					<p> </p>
-					<h2>
-						Human behaviors and neurological diversities
-					</h2>
-					<p>
-						[10/26/2024]
-					</p>
-<p>
-Delving into Oliver Sacks' Musicophilia, we're invited to ponder a fascinating question: How many of our behaviors, often seen as quirky or exceptional, are simply neurological variations?
-Consider the musician who claims to hear symphonies in their mind, a phenomenon Sacks terms 'music hallucination.' Or the individual who suddenly becomes obsessed with a particular instrument or genre, a condition known as 'sudden musicophilia.' These aren't supernatural abilities but rather neurological quirks, as unique as a fingerprint.
-Absolute pitch, often hailed as a miraculous talent, is merely a heightened sensitivity to auditory cues. For those who possess it, every note is as distinct as a color on an artist's palette. It's as if they can taste the flavor of a note, or perhaps even smell the scent of a chord.
-And what of those who struggle with music? Those who can't quite hit the right note, or who find certain genres baffling? Perhaps they're missing a piece of the auditory puzzle, a neural nuance that others take for granted. It's as if they're listening to the world through a slightly fogged-up window.
-Even the most eccentric behaviors, like those exhibited by individuals with schizophrenia, may have their roots in neurological differences. They are, in a sense, artists of the mind, painting with strokes of delusion and hallucination.
-Uncontrollable urges to tic or swear can be symptoms of Tourette syndrome. Aggressive or bullying behavior may sometimes stem from neurodevelopmental differences. An unusually high level of energy and intense focus on a goal can be indicative of a manic state. And a preference for solitary activities or challenges in social situations might be associated with autism spectrum disorder
-
-					</p>
-					
-				</div>
-			</div>
-			<!-- 1st row end -->
-			
-
-
-
-			<!-- second row -->
-			<div class="row my-5">
-				<div class="col-lg-6 col-md-6 col-12 col-xxl-6 d-flex justify-content-center align-items-start flex-column">
-					
-					<a href="jiffy_science.html" target="_blank">
-						<button type="button" class="btn btn-outline-info" >Read More Jiffy Science Essays</button>
-					</a>
-				</div>
-
-				
-			</div>	
-
-			<!-- second row -->
-
-</div>
-<!-- container end-->
-<!-- Jiffy Science section end -->
-		
-
-		<!-- new section start-->
-		
-
-		<section class="main_heading my-5 py-2 chekcout-my-profile">
-			<div class="container-fluid">
-				<div class="row">
-					<div class="col-xxl-12 col-12 py-5 text-center">
-						<h1 class="text-white">Check out my other platforms</h1>
-						<p>&nbsp;</p>
-						<p><strong>Google Scholar</strong> has a list of my publications with citation numbers of each one.</p>
-						<a  href="https://scholar.google.com/citations?user=0Ki6YfwAAAAJ&hl=en" target="_blank">	
-							<button type="button" class="btn btn-outline-light" title="Google Scholar profile" ><strong>Link to my Google Scholar profile</strong></button>
-						</a>
-						<p>&nbsp;</p>
-						<p><strong>Twitter</strong> is where I connect with fellow scientists and the public for research outreach.</p>
-						
-					
-						<a  href="https://x.com/H_Gary_Zhao" target="_blank">	
-							<button type="button" class="btn btn-outline-light" title="@H_Gary_Zhao" ><strong>Link to my Twitter</strong></button>
-						</a>
-						
-					</div>
-					
-				</div>
-				
-			</div>
-		</section>	
-
-		<!-- new section end-->
-
-
-
-
-	
-
-
-		<!-- footer section start-->
-			<footer class="bg-secondary text-center text-white">
-				<p>&copy; copyright <strong> H. Gary Zhao 2024</strong></p>
-				
-
-			</footer>
-
-		<!-- footer section end-->
-
-
-
-
-
-
-
-
-
-	 <!-- Option 1: Bootstrap Bundle with Popper -->
-	  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
-
-	  <script type="text/javascript">
-	  		var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
-			var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
-  			return new bootstrap.Tooltip(tooltipTriggerEl)
-		})
-	  </script>
-
-
-
-
+  <!-- Bootstrap Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+  <script>
+    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+      return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
+  </script>
 </body>
 </html>
-
-
-
-
-
-
-
